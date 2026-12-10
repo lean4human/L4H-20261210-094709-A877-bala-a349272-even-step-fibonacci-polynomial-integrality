@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094709-A877-bala-a349272-even-step-fibonacci-polynomial-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_j(X)$ be the Fibonacci polynomials, defined by $F_0(X)=0$, $F_1(X)=1$, and $F_{j+2}(X)=XF_{j+1}(X)+F_j(X)$ for $j\\ge 0$. For every positive even integer $m$ and every integer $n\\ge 0$, set\n$$\nP_{m,n}(X)=\\prod_{k=1}^{2n+1}F_{mk}(X),\\qquad\nD_{m,n}(X)=\\sum_{k=1}^{2n+1}F_{mk}(X).\n$$\nBala conjectures that for every such pair $(m,n)$, $D_{m,n}\\ne 0$ and there exists $H\\in\\mathbb Z[X]$ such that $P_{m,n}/D_{m,n}=H$ in $\\mathbb Q(X)$.",
+          "title": "Bala’s integrality conjecture for even-step Fibonacci polynomial quotients",
+          "value": "The conjecture asks for divisibility in the integer polynomial ring. Specializing at X = 1 gives the preceding conjecture for Fibonacci numbers."
+        },
+        "zh": {
+          "statement": "设 $F_j(X)$ 为斐波那契多项式，由 $F_0(X)=0$、$F_1(X)=1$ 以及对 $j\\ge 0$ 成立的递推式 $F_{j+2}(X)=XF_{j+1}(X)+F_j(X)$ 定义。对每个正偶数 $m$ 和每个非负整数 $n$，令\n$$\nP_{m,n}(X)=\\prod_{k=1}^{2n+1}F_{mk}(X),\\qquad\nD_{m,n}(X)=\\sum_{k=1}^{2n+1}F_{mk}(X).\n$$\nBala 猜想，对每一对这样的 $(m,n)$，都有 $D_{m,n}\\ne 0$，且存在 $H\\in\\mathbb Z[X]$，使得 $P_{m,n}/D_{m,n}=H$ 在 $\\mathbb Q(X)$ 中成立。",
+          "title": "Bala 的偶数步长斐波那契多项式商整性猜想",
+          "value": "该猜想问的是整系数多项式环中的整除性。在 X = 1 处取值可得到前一条关于斐波那契数的猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A349272, revision 13 (31 August 2023), second COMMENT (%C), opening “More generally, if F(n,x) denotes”. The first COMMENT fixes the positive even step m, and OFFSET (%O) gives the initial index 0.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala states the polynomial conjecture in the second COMMENT for OEIS A349272. The TrureTuring team proves the full conjecture at the fixed revision cited below, including nonvanishing of the denominator.",
+        "revision": "4c35957d852814ab7c42d17b041757b1dc80dd50",
+        "sha256": "5a1c69b73f10684431616a388c8ba75cd1a1da949baba2b112c1006d48c9dfbb"
+      },
+      "state": "preparing",
+      "target_digest": "a2088fae2493e99611ed8cd757341aa3dc17abdf350c0d08c6eb82e0442c8bf0"
+    }
+  }
 }
