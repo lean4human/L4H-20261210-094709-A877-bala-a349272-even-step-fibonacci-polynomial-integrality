@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_j(X)$ be the Fibonacci polynomials, defined by $F_0(X)=0$, $F_1(X)=1$, and $F_{j+2}(X)=XF_{j+1}(X)+F_j(X)$ for $j\\ge 0$.",
+      "id": "fibonacci-polynomials",
+      "lean_fragment": "noncomputable def balaA349272Fib : ℕ → ℤ[X]\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => X * balaA349272Fib (n + 1) + balaA349272Fib n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive even integer $m$ and every integer $n\\ge 0$, set",
+      "id": "parameter-domain",
+      "lean_fragment": "  ∀ (m n : ℕ), 2 ≤ m → Even m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_{m,n}(X)=\\prod_{k=1}^{2n+1}F_{mk}(X),\\qquad",
+      "id": "numerator-product",
+      "lean_fragment": "noncomputable def balaA349272Numerator (m n : ℕ) : ℤ[X] :=\n  ∏ k ∈ Finset.Icc 1 (2 * n + 1), balaA349272Fib (m * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{m,n}(X)=\\sum_{k=1}^{2n+1}F_{mk}(X).",
+      "id": "denominator-sum",
+      "lean_fragment": "noncomputable def balaA349272Denominator (m n : ℕ) : ℤ[X] :=\n  ∑ k ∈ Finset.Icc 1 (2 * n + 1), balaA349272Fib (m * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala conjectures that for every such pair $(m,n)$, $D_{m,n}\\ne 0$",
+      "id": "denominator-nonzero",
+      "lean_fragment": "    balaA349272Denominator m n ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists $H\\in\\mathbb Z[X]$ such that $P_{m,n}/D_{m,n}=H$ in $\\mathbb Q(X)$.",
+      "id": "integer-polynomial-quotient",
+      "lean_fragment": "      ∃ H : ℤ[X],\n        algebraMap ℚ[X] (RatFunc ℚ) ((balaA349272Numerator m n).map (Int.castRingHom ℚ)) /\n            algebraMap ℚ[X] (RatFunc ℚ) ((balaA349272Denominator m n).map (Int.castRingHom ℚ)) =\n          algebraMap ℚ[X] (RatFunc ℚ) (H.map (Int.castRingHom ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $X$ is an indeterminate. The equality uses the inclusion $\\mathbb Z[X]\\hookrightarrow\\mathbb Q(X)$, which sends each integer coefficient to the same rational number.",
+      "id": "coefficient-inclusion",
+      "lean_fragment": "          algebraMap ℚ[X] (RatFunc ℚ) (H.map (Int.castRingHom ℚ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c35957d852814ab7c42d17b041757b1dc80dd50",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes both inclusive bounds, asserts nonvanishing and asks for an integer polynomial witness equal to the quotient in the rational function field.",
+      "credit": "Peter Bala states this conjecture in the second COMMENT of OEIS A349272 revision 13. TrureTuring proved the full polynomial assertion in the cited fixed declaration.",
+      "motivation": "Bala asks whether the product-to-sum ratios of equally spaced Fibonacci polynomials have integer coefficients for every positive even step and every nonnegative index.",
+      "statement": "Let $F_j(X)$ be the Fibonacci polynomials, defined by $F_0(X)=0$, $F_1(X)=1$, and $F_{j+2}(X)=XF_{j+1}(X)+F_j(X)$ for $j\\ge 0$. For every positive even integer $m$ and every integer $n\\ge 0$, set\n$$\nP_{m,n}(X)=\\prod_{k=1}^{2n+1}F_{mk}(X),\\qquad\nD_{m,n}(X)=\\sum_{k=1}^{2n+1}F_{mk}(X).\n$$\nBala conjectures that for every such pair $(m,n)$, $D_{m,n}\\ne 0$ and there exists $H\\in\\mathbb Z[X]$ such that $P_{m,n}/D_{m,n}=H$ in $\\mathbb Q(X)$.",
+      "title": "Bala’s integrality conjecture for even-step Fibonacci polynomial quotients"
+    },
+    "zh": {
+      "contribution": "形式化固定乘积与和的共同闭区间，明确断言分母多项式非零，并在有理函数域中要求商等于某个整系数多项式的像。",
+      "credit": "Peter Bala 在 OEIS A349272 第 13 版第二条评论中陈述此猜想。所引 TrureTuring 固定声明证明了完整的多项式命题。",
+      "motivation": "Bala 将斐波那契数的乘积与和之商推广到斐波那契多项式，询问对每个正偶数步长和每个非负指标，商是否都有整数系数。",
+      "statement": "设 $F_j(X)$ 为斐波那契多项式，由 $F_0(X)=0$、$F_1(X)=1$ 以及对 $j\\ge 0$ 成立的递推式 $F_{j+2}(X)=XF_{j+1}(X)+F_j(X)$ 定义。对每个正偶数 $m$ 和每个非负整数 $n$，令\n$$\nP_{m,n}(X)=\\prod_{k=1}^{2n+1}F_{mk}(X),\\qquad\nD_{m,n}(X)=\\sum_{k=1}^{2n+1}F_{mk}(X).\n$$\nBala 猜想，对每一对这样的 $(m,n)$，都有 $D_{m,n}\\ne 0$，且存在 $H\\in\\mathbb Z[X]$，使得 $P_{m,n}/D_{m,n}=H$ 在 $\\mathbb Q(X)$ 中成立。",
+      "title": "Bala 的偶数步长斐波那契多项式商整性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094709-A877-bala-a349272-even-step-fibonacci-polynomial-integrality",
+  "review_scope": {
+    "boundary_cases": "At n equal to zero the interval contains exactly the index one. The smallest allowed step is two.",
+    "correspondence": {
+      "conclusion": "The target requires a nonzero polynomial denominator and an integer polynomial witness equal to the quotient of the embedded product and sum in RatFunc ℚ.",
+      "correspondence": "The coefficient homomorphism and the rational-function algebra map implement the stated inclusion of Z[X]. The proposition has the positive direction of the original conjecture.",
+      "definitions": "The recurrence fixes the Fibonacci polynomials. Both product and sum use the inclusive natural interval from one through 2n+1 and polynomial index mk.",
+      "hypotheses": "The guards 2 ≤ m and Even m describe positive even steps exactly, and the natural binder for n includes zero.",
+      "reviewer": "site-review-Rwx0ya28LiusPdb2S2WQjWrFYe9UmAeNFs3bbY1efOo",
+      "scope": "The target covers the complete polynomial conjecture in COMMENT 2. COMMENT 1 gives the integer specialization, implied by the polynomial identity at X equal to one.",
+      "source_statement": "OEIS A349272 revision 13 contains the general polynomial conjecture in COMMENT 2 at local line 163. COMMENT 1 supplies the positive even restriction and OFFSET specifies zero as the initial index."
+    },
+    "dependencies": "The target imports Mathlib and defines its recurrence, product and sum in the frozen file. The candidate solution cites the fixed TrureTuring theorem.",
+    "domains": "The indices and step have type ℕ, the factors and witness are in ℤ[X], and the equality of quotients is in RatFunc ℚ.",
+    "nonvacuity": "The pair m equal to two and n equal to zero satisfies both guards. The nonzero polynomial denominator is an explicit conjunct.",
+    "preparer": "site-publication-4c35957d852814ab7c42d17b041757b1dc80dd50",
+    "reviewer": "site-review-Rwx0ya28LiusPdb2S2WQjWrFYe9UmAeNFs3bbY1efOo",
+    "source_sha256": "5a1c69b73f10684431616a388c8ba75cd1a1da949baba2b112c1006d48c9dfbb",
+    "target_digest": "a2088fae2493e99611ed8cd757341aa3dc17abdf350c0d08c6eb82e0442c8bf0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A349272, revision 13 (31 August 2023), second COMMENT (%C), opening “More generally, if F(n,x) denotes”. The first COMMENT fixes the positive even step m, and OFFSET (%O) gives the initial index 0.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala states the polynomial conjecture in the second COMMENT for OEIS A349272. The TrureTuring team proves the full conjecture at the fixed revision cited below, including nonvanishing of the denominator.",
+    "revision": "4c35957d852814ab7c42d17b041757b1dc80dd50",
+    "sha256": "5a1c69b73f10684431616a388c8ba75cd1a1da949baba2b112c1006d48c9dfbb"
+  },
+  "source_digest": "5a1c69b73f10684431616a388c8ba75cd1a1da949baba2b112c1006d48c9dfbb",
+  "sources": {
+    "README.md": {
+      "sha256": "5a1c69b73f10684431616a388c8ba75cd1a1da949baba2b112c1006d48c9dfbb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- OEIS A349272 uses the Fibonacci polynomials with initial values zero and one. -/\nnoncomputable def balaA349272Fib : ℕ → ℤ[X]\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => X * balaA349272Fib (n + 1) + balaA349272Fib n\n\nnoncomputable def balaA349272Numerator (m n : ℕ) : ℤ[X] :=\n  ∏ k ∈ Finset.Icc 1 (2 * n + 1), balaA349272Fib (m * k)\n\nnoncomputable def balaA349272Denominator (m n : ℕ) : ℤ[X] :=\n  ∑ k ∈ Finset.Icc 1 (2 * n + 1), balaA349272Fib (m * k)\n\n/-- The quotient for each positive even step is an integer polynomial in the rational function field. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), 2 ≤ m → Even m →\n    balaA349272Denominator m n ≠ 0 ∧\n      ∃ H : ℤ[X],\n        algebraMap ℚ[X] (RatFunc ℚ) ((balaA349272Numerator m n).map (Int.castRingHom ℚ)) /\n            algebraMap ℚ[X] (RatFunc ℚ) ((balaA349272Denominator m n).map (Int.castRingHom ℚ)) =\n          algebraMap ℚ[X] (RatFunc ℚ) (H.map (Int.castRingHom ℚ))\n",
+    "state": "preparing",
+    "target_digest": "a2088fae2493e99611ed8cd757341aa3dc17abdf350c0d08c6eb82e0442c8bf0"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The branches for indices zero and one are explicit, and the recursive branch begins at index two.",
+      "clause": "fibonacci-polynomials",
+      "conclusion": "All factors and summands of the two expressions use this same precisely indexed polynomial sequence.",
+      "definitions": "The seeds are zero and one. Each next term is X times the preceding term plus the term before it, in Z[X].",
+      "dependencies": "The target uses Mathlib Polynomial over the integers and defines the recurrence in the frozen file.",
+      "hypotheses": "COMMENT 2 names the Fibonacci polynomials and its linked definition uses this convention, as recorded in the fixed dossier.",
+      "nonvacuity": "The initial values and recursion construct an actual integer polynomial at every natural index.",
+      "quantifiers": "The definition specifies a polynomial for every natural index and the recursive equation holds for every natural j.",
+      "scope_and_credit": "The recurrence makes explicit the Fibonacci polynomial convention in Peter Bala’s second comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admitted step is two and the smallest index is zero. Odd steps and step zero are excluded by the guards.",
+      "clause": "parameter-domain",
+      "conclusion": "The target requires both the nonzero denominator and integral quotient for every pair satisfying those guards.",
+      "definitions": "On natural numbers the lower bound of two together with Even m defines exactly the positive even integers.",
+      "dependencies": "The guards use natural number order and Lean’s Even predicate, with no additional external assumptions.",
+      "hypotheses": "COMMENT 1 gives the even positive step restriction retained by COMMENT 2. The offset fixes the initial index zero.",
+      "nonvacuity": "The pair m equal to two and n equal to zero is admitted. Both natural parameter ranges are unbounded.",
+      "quantifiers": "The two universal natural number binders independently quantify both m and n over their full permitted ranges.",
+      "scope_and_credit": "These are the parameter ranges of Bala’s complete polynomial conjecture in OEIS A349272 COMMENT 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to zero the interval is the singleton containing one and the product equals F_m.",
+      "clause": "numerator-product",
+      "conclusion": "The product supplies the numerator in the rational function quotient asserted in the conclusion.",
+      "definitions": "The numerator multiplies Fibonacci polynomials with indices m times k using multiplication in Z[X].",
+      "dependencies": "Mathlib Finset.Icc supplies both inclusive endpoints and each factor uses the defined Fibonacci polynomial.",
+      "hypotheses": "The full assertion uses every positive even step and every nonnegative outer index.",
+      "nonvacuity": "The upper bound is at least one for every natural n, so the product always has at least one indexed factor.",
+      "quantifiers": "For each m,n the product index k traverses the inclusive interval from one through 2n+1.",
+      "scope_and_credit": "The product exactly matches the Product expression in Bala’s second A349272 comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to zero the unique summand is F_m, which coincides with the single factor in the numerator.",
+      "clause": "denominator-sum",
+      "conclusion": "The resulting polynomial supplies the denominator and is the subject of the explicit nonzero conjunct.",
+      "definitions": "The denominator adds Fibonacci polynomials with indices m times k, with addition in Z[X].",
+      "dependencies": "The sum uses Mathlib Finset.Icc and the same Fibonacci polynomial recurrence as the product.",
+      "hypotheses": "The sum appears in the assertion for all positive even steps and all nonnegative outer indices.",
+      "nonvacuity": "The interval contains one for every natural n. The separate nonzero assertion rules out a zero denominator.",
+      "quantifiers": "For each m,n the summation index k traverses the same inclusive interval as the product.",
+      "scope_and_credit": "This is the Sum expression with precisely the published endpoints in Peter Bala’s second comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest step m equal to two and n equal to zero, the denominator is the polynomial X.",
+      "clause": "denominator-nonzero",
+      "conclusion": "The first conjunct makes the rational quotient well-defined by injectivity of the polynomial embedding.",
+      "definitions": "The nonzero condition is imposed on the whole polynomial sum in Z[X], prior to its injection into Q(X).",
+      "dependencies": "The nonzero condition uses the frozen sum, and the fraction-field interpretation uses an injective coefficient map and algebra map.",
+      "hypotheses": "The step and index satisfy the same quantified guards. Nonvanishing occurs as a required conclusion.",
+      "nonvacuity": "The explicit nonzero conjunct prevents totalized division at a zero polynomial denominator from making the claim vacuous.",
+      "quantifiers": "Nonvanishing must hold for the denominator polynomial corresponding to every allowed m,n pair.",
+      "scope_and_credit": "Nonvanishing expresses the defined rational function in COMMENT 2 and is included in the cited TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to zero the factor and summand coincide. The nonzero conjunct permits the witness equal to one.",
+      "clause": "integer-polynomial-quotient",
+      "conclusion": "The embedded numerator divided by the embedded denominator equals the image of an integer polynomial H.",
+      "definitions": "An integral polynomial has coefficients in the integers. The quotient equality is in RatFunc ℚ.",
+      "dependencies": "The target uses Int.castRingHom ℚ to map integer coefficients and algebraMap to include rational polynomials in RatFunc ℚ.",
+      "hypotheses": "The existential witness is required under exactly the positive even step condition, along with the nonzero conjunct.",
+      "nonvacuity": "The witness must belong to Z[X], imposing the integer-coefficient constraint on the rational function quotient.",
+      "quantifiers": "The existential witness occurs inside both universal binders and may be chosen separately for each admitted m,n.",
+      "scope_and_credit": "The positive proposition is the general polynomial assertion of COMMENT 2, proved by the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maps preserve zero and one and the polynomial indeterminate, so the seeds and constant unit witness retain their meaning.",
+      "clause": "coefficient-inclusion",
+      "conclusion": "The quotient of the embedded product and sum is compared with the canonical image of an integer polynomial.",
+      "definitions": "The coefficient map embeds integers as rational numbers. The algebra map includes rational polynomials in the rational function field.",
+      "dependencies": "Mathlib Polynomial.map, Int.castRingHom, RatFunc and algebraMap implement the two canonical inclusions.",
+      "hypotheses": "The assumption identifies X as an indeterminate and specifies the ambient equality of rational functions.",
+      "nonvacuity": "Injectivity preserves the distinction between zero and nonzero denominators and retains the integer-coefficient restriction.",
+      "quantifiers": "The canonical embedding applies uniformly to each numerator, denominator and witness for every admitted m,n.",
+      "scope_and_credit": "These maps specify the equality implicit in Bala’s statement that the rational function is an integral polynomial.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87c8682dd7f0a2ac278a96638461ccda30b160bb9ead65116f617246cfe03aa2",
+  "repository": "lean4human/L4H-20261210-094709-A877-bala-a349272-even-step-fibonacci-polynomial-integrality",
+  "reviewer_operation": "site-review-Rwx0ya28LiusPdb2S2WQjWrFYe9UmAeNFs3bbY1efOo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete OEIS A349272 revision 13 entry specifies the positive even step in COMMENT 1, the polynomial quotient in COMMENT 2, the Fibonacci polynomial convention through its linked definition and the initial index zero in OFFSET. The frozen manuscript and Lean account for the recurrence, both inclusive bounds, the integer polynomial witness and the fraction-field interpretation with explicit nonvanishing. COMMENT 1 independently states the weaker integer specialization, which follows by evaluating the polynomial identity at X equal to one. The complete polynomial solution is attributed to the pinned TrureTuring declaration.",
+  "source_digest": "5a1c69b73f10684431616a388c8ba75cd1a1da949baba2b112c1006d48c9dfbb",
+  "target_id": "proposition"
+}
